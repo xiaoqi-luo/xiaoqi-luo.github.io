@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 简智新创 — 灵巧手与具身动作算法
-description: HKT 异构重定向、Dex 遥操、Ego-SMPL 纯视觉跨本体控制、MANUS+VIVE 手—臂遥操作与 HORA Sim-to-Real
+description: 外骨骼手势重定向、双手遥操作、第一视角示范学习与灵巧手精细操作
 img: assets/img/logo_genrobot.png
 brand_label: 简智新创
 brand_accent: "#5B84E8"
@@ -9,6 +9,27 @@ brand_tint: "#EEF1FF"
 importance: 1
 category: 工作
 related_publications: false
+motion_demos:
+  - id: finger-coordination
+    file: finger_coordination
+    kind: 手套数据回放 · 同帧对比
+    title: 手指并拢时，如何减小指尖间隙？
+    caption: 左侧为人手重建，中间为基线，右侧为四指协同校正。观察食指与中指在张开、并拢时的相对方向。
+  - id: brush-lift
+    file: brush_lift
+    kind: MuJoCo 仿真 · 0.3 倍速
+    title: 从抓住笔杆到提起毛笔
+    caption: 左侧回放参考动作，右侧加入速度前馈、残差策略和关节限位保护。改进后，两段仿真结束时，毛笔分别抬升 17.1 和 21.3 厘米。
+  - id: usb-transfer
+    file: usb_transfer
+    kind: 插接仿真 · 4 倍速
+    title: USB 插头换座
+    caption: 拔出插头，保持抓姿移动到第二个插座。观察插头如何对准插口，以及松手后能否保持就位。
+  - id: rj45-transfer
+    file: rj45_transfer
+    kind: 插接仿真 · 2 倍速
+    title: RJ45 网线解锁与重新插接
+    caption: 按下卡扣后拔出水晶头，转移到另一端口。插入后松手撤离，检查卡扣能否独立保持。
 ---
 
 <style>
@@ -93,6 +114,16 @@ related_publications: false
     color: var(--global-text-color-light);
   }
 
+  .genrobot-motion-grid video { aspect-ratio: 16 / 9; }
+  .genrobot-motion-grid figure, #motion-demos, #corl-videos { scroll-margin-top: 5rem; }
+  .genrobot-motion-grid small { font-size: 0.88rem; line-height: 1.6; }
+  .genrobot-clip-type {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    margin-bottom: 0.22rem;
+  }
+
   @media (max-width: 575px) {
     .genrobot-demo-grid { grid-template-columns: minmax(0, 1fr); }
   }
@@ -107,7 +138,28 @@ related_publications: false
   }
 </style>
 
-2026.06 – 2026.09 在**简智新创**担任**灵巧手算法实习生**，聚焦五条技术线：**HKT 异构外骨骼重定向**、**Dex 实时遥操与数据采集**、**Ego-SMPL 纯视觉跨本体控制**、**MANUS+VIVE 手—臂协同遥操作**，以及**密集接触手内操作的 RL Sim-to-Real**。
+现于**简智新创**担任**灵巧手算法实习生**，研究如何将人手示范迁移到不同结构的灵巧手，并在抓取、插接和手内操作中控制接触与释放。
+
+[操作对比与仿真](#motion-demos) · [CoRL 真机与仿真](#corl-videos) · [外骨骼重定向](#exofactor) · [手臂协同遥操作](#manus-vive-teleop)
+
+<h2 id="motion-demos">灵巧操作演示</h2>
+
+<div class="genrobot-demo-grid genrobot-motion-grid">
+  {% for clip in page.motion_demos %}
+    {% assign clip_base = '/assets/video/genrobot_' | append: clip.file %}
+    <figure id="{{ clip.id }}">
+      <video controls playsinline preload="none" poster="{{ clip_base | append: '.jpg' | relative_url }}" aria-labelledby="{{ clip.id }}-title" aria-describedby="{{ clip.id }}-caption">
+        <source src="{{ clip_base | append: '.mp4' | relative_url }}" type="video/mp4">
+        <a href="{{ clip_base | append: '.mp4' | relative_url }}">播放{{ clip.title }}</a>
+      </video>
+      <figcaption>
+        <div class="genrobot-clip-type">{{ clip.kind }}</div>
+        <strong id="{{ clip.id }}-title">{{ clip.title }}</strong>
+        <small id="{{ clip.id }}-caption">{{ clip.caption }}</small>
+      </figcaption>
+    </figure>
+  {% endfor %}
+</div>
 
 ## CoRL 演示
 

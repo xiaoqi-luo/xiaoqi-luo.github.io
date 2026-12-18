@@ -52,7 +52,7 @@ related_publications: false
   }
 </style>
 
-2026.10—至今，在**它石智航（TARS Robotics）**担任**人形机器人灵巧操作算法实习生**，围绕高自由度灵巧手操作、策略训练与真机验证开展算法研发。
+2026.09—2026.10，在**它石智航（TARS Robotics）**担任**人形机器人灵巧操作算法实习生**，围绕高自由度灵巧手操作、策略训练与真机验证开展算法研发。
 
 <div class="tars-focus-note">
   <strong>工作重点</strong>
